@@ -1,4 +1,5 @@
-const BASE = "/api";
+const API_HOST = import.meta.env.VITE_API_BASE || "https://hisser-insect-map.onrender.com";
+const BASE = `${API_HOST}/api`;
 
 async function getJSON(url) {
   const res = await fetch(url);
