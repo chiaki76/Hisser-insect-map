@@ -27,7 +27,7 @@ const TEAM_VIDEOS = [
     id: "ep2",
     tag: "No.02 昆蟲圖鑑",
     title: "EP.4 在學校找蟲直到老師發現 - 藍艷騷金龜",
-    duration: "06:15",
+    duration: "00:36",
     url: "https://www.youtube.com/shorts/Kc_IeJgn8vY/",
     youtubeId: "Kc_IeJgn8vY",
   },
