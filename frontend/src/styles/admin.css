@@ -1,0 +1,218 @@
+.admin-shell {
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 32px 24px 80px;
+  color: var(--color-ink);
+  background: var(--color-bg);
+  min-height: 100vh;
+}
+
+.admin-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  border-bottom: 1px solid var(--color-border);
+  padding-bottom: 16px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.admin-header-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.admin-banner {
+  background: var(--color-primary-tint);
+  border: 1px solid var(--color-primary-tint);
+  color: var(--color-primary-dark);
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-size: 13px;
+  margin-bottom: 16px;
+}
+
+.admin-section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.admin-section-header h2 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 19px;
+  margin: 0;
+  color: var(--color-ink);
+}
+
+.admin-row-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.admin-row {
+  background: var(--color-panel);
+  color: var(--color-ink);
+  border: 1px solid var(--color-border);
+  border-radius: 16px;
+  padding: 14px 16px;
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+
+.admin-row-editing {
+  display: block;
+}
+
+.admin-row-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 16px;
+}
+
+.admin-row-meta {
+  font-family: var(--font-body);
+  font-size: 11.5px;
+  color: var(--color-ink-soft);
+  margin-top: 4px;
+}
+
+.admin-row-desc {
+  font-size: 12.5px;
+  margin-top: 6px;
+  line-height: 1.5;
+  max-width: 560px;
+  color: var(--color-ink-soft);
+}
+
+.admin-row-actions {
+  display: flex;
+  gap: 8px;
+  flex: none;
+}
+
+.admin-btn {
+  background: #ffffff;
+  border: 1px solid var(--color-border);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 12.5px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+}
+
+.admin-btn:hover {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+.admin-btn.primary {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.admin-btn.primary:hover {
+  background: var(--color-primary-dark);
+  border-color: var(--color-primary-dark);
+  color: #ffffff;
+}
+
+.admin-btn.danger {
+  border-color: var(--color-accent-tint);
+  color: #d9480f;
+}
+
+.admin-btn.danger:hover {
+  border-color: #d9480f;
+  color: #d9480f;
+}
+
+.admin-form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.admin-form-full {
+  grid-column: 1 / -1;
+}
+
+.admin-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--color-ink-soft);
+}
+
+.admin-form input,
+.admin-form textarea,
+.admin-key-input {
+  font-family: var(--font-body);
+  font-size: 13px;
+  padding: 9px 12px;
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  background: #ffffff;
+  color: var(--color-ink);
+}
+
+.admin-form input:focus,
+.admin-form textarea:focus,
+.admin-key-input:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px var(--color-primary-tint);
+}
+
+.admin-form-actions {
+  margin-top: 14px;
+  display: flex;
+  gap: 8px;
+}
+
+.admin-error {
+  background: var(--color-accent-tint);
+  border: 1px solid var(--color-accent-tint);
+  color: #d9480f;
+  font-size: 12px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  margin-bottom: 10px;
+}
+
+.admin-gate {
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-bg-alt);
+}
+
+.admin-gate-card {
+  background: #ffffff;
+  border: 1px solid var(--color-border);
+  padding: 32px;
+  border-radius: 20px;
+  width: 340px;
+  box-shadow: 0 12px 32px rgba(28, 42, 58, 0.1);
+}
+
+.admin-key-input {
+  width: 100%;
+}

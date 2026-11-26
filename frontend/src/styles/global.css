@@ -1,0 +1,506 @@
+:root {
+  /* === 色彩 token：白底＋藍色系，現代旅遊 App 風格 === */
+  --color-bg: #ffffff;
+  --color-bg-alt: #f4f7fd;        /* 淡藍灰底，用於區塊分隔 */
+  --color-panel: #ffffff;         /* 卡片底色 */
+  --color-panel-alt: #eef4ff;     /* 卡片內強調區塊 / chip 底色 */
+  --color-ink: #1c2a3a;           /* 主要文字，深靛藍黑 */
+  --color-ink-soft: #6b7686;      /* 次要文字，灰藍 */
+  --color-primary: #2563eb;       /* 品牌藍 */
+  --color-primary-dark: #1d4ed8;  /* 深藍，hover/active */
+  --color-primary-tint: #dbe8ff;  /* 淺藍，底色/邊框 */
+  --color-accent: #f7941d;        /* 暖橘，用於精選景點圖釘與強調 */
+  --color-accent-tint: #ffedd5;
+  --color-border: #e3e8f0;
+  --color-line-soft: rgba(37, 99, 235, 0.14);
+
+  --font-display: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+  --font-body: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+  --font-mono: "IBM Plex Mono", "Courier New", monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: inherit; }
+
+.app-shell {
+  display: grid;
+  grid-template-columns: 360px 1fr;
+  height: 100vh;
+}
+
+@media (max-width: 860px) {
+  .app-shell {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr;
+  }
+}
+
+/* === 側欄 === */
+.sidebar {
+  background: var(--color-bg);
+  border-right: 1px solid var(--color-border);
+  padding: 28px 24px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.brand-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-primary);
+  font-weight: 600;
+}
+
+.brand-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 26px;
+  line-height: 1.25;
+  margin: 6px 0 4px;
+  color: var(--color-ink);
+}
+
+.brand-sub {
+  font-size: 13px;
+  color: var(--color-ink-soft);
+  line-height: 1.6;
+}
+
+/* 分頁：藥丸型切換器 */
+.tab-row {
+  display: flex;
+  gap: 4px;
+  background: var(--color-bg-alt);
+  border-radius: 999px;
+  padding: 4px;
+}
+
+.tab-btn {
+  flex: 1;
+  background: none;
+  border: none;
+  color: var(--color-ink-soft);
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 12.5px;
+  padding: 8px 10px;
+  cursor: pointer;
+  border-radius: 999px;
+  transition: color 0.15s ease, background 0.15s ease;
+}
+
+.tab-btn.active {
+  color: var(--color-primary);
+  background: #ffffff;
+  font-weight: 700;
+  box-shadow: 0 1px 3px rgba(28, 42, 58, 0.12);
+}
+
+.tab-btn:hover:not(.active) {
+  color: var(--color-ink);
+}
+
+/* === 景點卡片 === */
+.specimen-card {
+  background: var(--color-panel);
+  color: var(--color-ink);
+  border: 1px solid var(--color-border);
+  border-radius: 16px;
+  padding: 14px 16px;
+  position: relative;
+  cursor: pointer;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, border-color 0.12s ease;
+}
+
+.specimen-card:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px rgba(37, 99, 235, 0.12);
+  border-color: var(--color-primary-tint);
+}
+
+.specimen-card + .specimen-card {
+  margin-top: 10px;
+}
+
+.specimen-index {
+  display: inline-block;
+  font-family: var(--font-body);
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--color-primary);
+  background: var(--color-primary-tint);
+  border-radius: 999px;
+  padding: 2px 9px;
+  letter-spacing: 0.04em;
+}
+
+.specimen-name {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 16px;
+  margin: 8px 0 2px;
+  color: var(--color-ink);
+}
+
+.specimen-latin {
+  font-family: var(--font-body);
+  font-size: 12.5px;
+  color: var(--color-accent);
+  font-weight: 500;
+}
+
+.specimen-meta {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+  flex-wrap: wrap;
+}
+
+.specimen-meta span {
+  white-space: nowrap;
+  font-size: 10.5px;
+  font-weight: 500;
+  color: var(--color-primary);
+  background: var(--color-bg-alt);
+  border-radius: 999px;
+  padding: 3px 9px;
+}
+
+.specimen-desc {
+  font-size: 12.5px;
+  line-height: 1.6;
+  margin-top: 8px;
+  color: var(--color-ink-soft);
+}
+
+.empty-note {
+  font-size: 12px;
+  color: var(--color-ink-soft);
+  font-family: var(--font-body);
+  line-height: 1.7;
+}
+
+.legend {
+  border-top: 1px solid var(--color-border);
+  padding-top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.legend-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+  color: var(--color-ink-soft);
+}
+
+.legend-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex: none;
+}
+
+.map-pane {
+  position: relative;
+}
+
+.map-pane .leaflet-container {
+  font-family: var(--font-body) !important;
+  background: var(--color-bg-alt);
+}
+
+.map-pane .leaflet-popup-content-wrapper {
+  border-radius: 12px;
+  box-shadow: 0 10px 28px rgba(28, 42, 58, 0.18);
+}
+
+.specimen-marker {
+  filter: drop-shadow(0 2px 4px rgba(28, 42, 58, 0.25));
+}
+
+.floating-controls {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  background: var(--color-panel);
+  color: var(--color-ink);
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-family: var(--font-body);
+  font-size: 12px;
+  box-shadow: 0 4px 14px rgba(28, 42, 58, 0.14);
+  display: flex;
+  gap: 14px;
+  align-items: center;
+}
+
+.toggle-pill {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+.attractions-list {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--color-border);
+}
+
+.attraction-item {
+  font-size: 12px;
+  padding: 4px 0;
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.loading-strip {
+  font-family: var(--font-body);
+  font-size: 12px;
+  color: var(--color-primary);
+  font-weight: 500;
+}
+
+/* === 物種熱區搜尋 === */
+.species-search {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  width: 320px;
+  z-index: 500;
+  font-family: var(--font-body);
+}
+
+.species-search-box {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #ffffff;
+  border-radius: 999px;
+  padding: 10px 14px;
+  box-shadow: 0 6px 18px rgba(28, 42, 58, 0.15);
+  border: 1px solid var(--color-border);
+}
+
+.species-search-box input {
+  border: none;
+  outline: none;
+  flex: 1;
+  font-size: 13px;
+  color: var(--color-ink);
+  background: transparent;
+  font-family: var(--font-body);
+}
+
+.species-search-clear {
+  border: none;
+  background: var(--color-bg-alt);
+  color: var(--color-ink-soft);
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 10px;
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.species-search-clear:hover {
+  background: var(--color-primary-tint);
+  color: var(--color-primary);
+}
+
+.species-search-dropdown {
+  margin-top: 8px;
+  background: #ffffff;
+  border-radius: 14px;
+  box-shadow: 0 10px 26px rgba(28, 42, 58, 0.18);
+  border: 1px solid var(--color-border);
+  overflow: hidden;
+  max-height: 260px;
+  overflow-y: auto;
+}
+
+.species-search-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  text-align: left;
+  padding: 9px 14px;
+  background: none;
+  border: none;
+  border-bottom: 1px solid var(--color-border);
+  cursor: pointer;
+  font-family: var(--font-body);
+}
+
+.species-search-item:last-child {
+  border-bottom: none;
+}
+
+.species-search-item:hover {
+  background: var(--color-bg-alt);
+}
+
+.species-search-item-name {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--color-ink);
+}
+
+.species-search-item-latin {
+  font-size: 11px;
+  font-style: italic;
+  color: var(--color-ink-soft);
+}
+
+.species-search-item-count {
+  margin-left: auto;
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--color-primary);
+  background: var(--color-primary-tint);
+  border-radius: 999px;
+  padding: 2px 8px;
+  flex: none;
+}
+
+.species-search-empty {
+  padding: 12px 14px;
+  font-size: 12px;
+  color: var(--color-ink-soft);
+}
+
+.species-result-banner {
+  position: absolute;
+  top: 74px;
+  left: 16px;
+  width: 320px;
+  z-index: 500;
+  background: #ffffff;
+  border: 1px solid var(--color-border);
+  border-radius: 14px;
+  padding: 12px 14px;
+  box-shadow: 0 10px 26px rgba(28, 42, 58, 0.15);
+  font-size: 12.5px;
+  color: var(--color-ink);
+  line-height: 1.6;
+}
+
+.species-result-title {
+  font-weight: 700;
+  color: #16a34a;
+  margin-bottom: 2px;
+}
+
+.species-result-stats {
+  color: var(--color-ink-soft);
+  font-size: 11.5px;
+}
+/* === 台灣蟲跡地圖：繪本貼紙風樣式 === */
+
+/* 1. 讓底圖帶一點點暖奶油與粉嫩飽和度 */
+.basemap-cute {
+  filter: saturate(1.18) brightness(1.02) sepia(0.06);
+}
+
+/* 2. Q版昆蟲貼紙地標（帶白色外光暈與彈性 hover 動畫） */
+.cute-marker-wrapper {
+  background: transparent !important;
+  border: none !important;
+}
+
+.cute-sticker-pin {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 3px solid #fb7185;
+  box-shadow: 0 0 0 2px #ffffff, 0 4px 10px rgba(92, 75, 59, 0.22);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease;
+  cursor: pointer;
+}
+
+.cute-sticker-emoji {
+  font-size: 20px;
+  line-height: 1;
+  user-select: none;
+}
+
+.cute-sticker-pin:hover {
+  transform: scale(1.22) rotate(8deg);
+  box-shadow: 0 0 0 3px #ffffff, 0 6px 14px rgba(92, 75, 59, 0.28);
+}
+
+/* 3. 左上角縮放按鈕 (+/-) 圓潤化 */
+.leaflet-control-zoom {
+  border: 2px solid #f5ebe0 !important;
+  border-radius: 18px !important;
+  box-shadow: 0 4px 12px rgba(92, 75, 59, 0.1) !important;
+  overflow: hidden;
+}
+
+.leaflet-control-zoom a {
+  background-color: #fffdf9 !important;
+  color: #5c4b3b !important;
+  border-bottom: 1px solid #f5ebe0 !important;
+  width: 34px !important;
+  height: 34px !important;
+  line-height: 32px !important;
+  font-weight: 700 !important;
+  transition: background-color 0.15s ease;
+}
+
+.leaflet-control-zoom a:hover {
+  background-color: #fef3c7 !important;
+}
+
+/* 4. 地圖點擊彈出小卡片 (Popup) 奶油圓角化 */
+.leaflet-popup-content-wrapper {
+  border-radius: 18px !important;
+  background: #fffdf9 !important;
+  border: 2px solid #f5ebe0;
+  box-shadow: 0 8px 24px rgba(92, 75, 59, 0.16) !important;
+}
+
+.leaflet-popup-tip {
+  background: #fffdf9 !important;
+}
+
+.leaflet-popup-close-button {
+  color: #a8a29e !important;
+  top: 8px !important;
+  right: 8px !important;
+}
+/* 用純 CSS 濾鏡把標準 OpenStreetMap 轉成柔和粉彩繪本風（免金鑰） */
+.basemap-cute {
+  filter: contrast(0.85) brightness(1.08) saturate(1.25) sepia(0.12) hue-rotate(-6deg);
+}

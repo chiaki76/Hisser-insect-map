@@ -1,0 +1,21 @@
+{
+  "name": "insect-map-taiwan-backend",
+  "version": "1.0.0",
+  "description": "台灣昆蟲熱點地圖 - 後端 API 伺服器",
+  "main": "src/server.js",
+  "type": "module",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "sync": "node src/services/sync.js",
+    "migrate": "node src/db/migrate.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "pg": "^8.11.5",
+    "node-cron": "^3.0.3",
+    "node-fetch": "^3.3.2"
+  }
+}
